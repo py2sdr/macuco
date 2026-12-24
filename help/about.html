@@ -1,0 +1,46 @@
+<!-- Macuco help: About tab of the About window (src/aboutdialog.cpp). Compiled in
+     as a Qt resource; Qt rich text (a subset of HTML 4). %VERSION% is replaced
+     with the program's version, %HAMLIB% with Hamlib's. -->
+<h1>Macuco %VERSION%</h1>
+<p>by Edson Pereira, PY2SDR</p>
+
+<p>Macuco is a program for short text messages on HF in the EP4 mode, one
+message at a time, as in keyboard-to-keyboard chat. Its focus is reliability
+and instrumentation, not speed. It is also an instrument to measure the HF
+path: for every frame it receives, it shows how the signal arrived (its strength, fading, Doppler spread, multipath
+and noise) and how much work the error correction had to do.</p>
+
+<h2>EP4 in brief</h2>
+<table border="1" cellspacing="0" cellpadding="4">
+<tr><td>Modulation</td><td>4-GFSK, 100 baud, tones 1350, 1450, 1550 and 1650 Hz, inside an SSB passband</td></tr>
+<tr><td>Frame</td><td>14.2 s on air; up to 112 bytes of text; the sender's callsign, the destination and the sender's locator travel in a header</td></tr>
+<tr><td>Error protection</td><td>Reed–Solomon (160,128) and a convolutional code (K=7, rate 1/2), interleaved, with a CRC-16: a message arrives intact or not at all</td></tr>
+<tr><td>Acquisition</td><td>an acquisition tone and an ASM at each end of the frame, so a fade over one of them does not lose the frame</td></tr>
+<tr><td>Acknowledgment</td><td>a message to a callsign is answered with a 1.92 s ACK burst carrying the Es/N0 it was received at; Ping asks for the same report</td></tr>
+<tr><td>Weak signals</td><td>in simulated steady noise, all frames decode at Es/N0 8 dB (SNR −6 dB in 2500 Hz), two thirds at 5 dB (−9 dB)</td></tr>
+</table>
+
+<h2>Why the measurements</h2>
+<p>The ITU Radio Regulations (RR 1.56) define the amateur service as one for
+self-training, intercommunication and technical investigations. Macuco aims to
+serve all three, not only the exchange of messages. The measurements show what
+the HF path did to each frame, which is what the technical investigations need.
+They are described in the Trace tab of this window.</p>
+
+<h2>License and credits</h2>
+<p>Copyright © 2026 Edson Pereira, PY2SDR. Macuco and the EP4 modem library
+(ep4v2) are free software under the GNU General Public License, version 3.</p>
+<p>The convolutional encoder and the Viterbi decoder are a clean-room
+implementation written for ep4v2: they implement the standard K=7, rate 1/2
+(CCSDS) code but share no source with existing implementations.</p>
+<p>Included in ep4v2: the Reed–Solomon codec <code>rs8</code> (Phil Karn, KA9Q;
+LGPL) and KISS FFT (Mark Borgerding; BSD). Macuco is built with Qt 6 (LGPL) and
+includes Hamlib %HAMLIB% (LGPL) for rig control.</p>
+<p>Fonts, included unmodified: Noto Sans and Noto Mono (Google; SIL Open Font
+License 1.1) and DejaVu Sans Mono (Bitstream Vera license; DejaVu changes in the
+public domain).</p>
+
+<h2>Documentation</h2>
+<p>In the source trees: <code>macuco/README.md</code> (build, first run,
+command-line options), <code>macuco/docs/trace.md</code>, and
+<code>ep4v2/README.md</code> and <code>ep4v2/docs/</code> (the mode and its design).</p>

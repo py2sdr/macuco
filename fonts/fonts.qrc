@@ -1,0 +1,10 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/fonts">
+    <file>NotoMono-Regular.ttf</file>
+    <file>NotoSans-Regular.ttf</file>
+    <file>NotoSans-Bold.ttf</file>
+    <file>DejaVuSansMono.ttf</file>
+    <file>DejaVuSansMono-Bold.ttf</file>
+  </qresource>
+</RCC>

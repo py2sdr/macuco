@@ -1,0 +1,27 @@
+# Frames for tests/monitor-test.sh: one per line, fields separated by spaces:
+#
+#   FROM  TO  LOCATOR  message (the rest of the line)
+#
+# TO is a callsign or one of CQ, QST, BEACON, TLM, TEST, SOS. W1ABC and PY3XY
+# are made-up test stations; PY2SDR is the receiving station. Lines starting
+# with # and blank lines are skipped. Each message must fit one frame (112
+# bytes), except QST.
+
+W1ABC   CQ      FN31pr  CQ CQ de W1ABC FN31 pse K
+PY3XY   BEACON  GF49ma  PWR:37dBm ANT:VERT
+W1ABC   PY2SDR  FN31pr  PY2SDR de W1ABC gm Edson, ur sig good here
+PY3XY   TLM     GF49ma  T:23.5C V:13.8 I:0.42
+PY2SDR  W1ABC   GG56tv  W1ABC de PY2SDR gm, tnx for the call, rig 1 W into a dipole
+PY3XY   CQ      GF49ma  CQ de PY3XY GF49 K
+W1ABC   PY3XY   FN31pr  PY3XY de W1ABC gm, ur 5 by 5, name Al
+PY3XY   QST     GF49ma  QST EP4 net tonight 2300Z on 7040 kHz USB, all welcome
+W1ABC   BEACON  FN31pr  PWR:50dBm ANT:YAGI
+PY2SDR  CQ      GG56tv  Anyone copy? Macuco 1.20 PWR:30dBm ANT:DIPOLE
+PY3XY   W1ABC   GF49ma  W1ABC de PY3XY tnx Al, 73
+PY3XY   TEST    GF49ma  test 1 2 3
+W1ABC   PY2SDR  FN31pr  PY2SDR de W1ABC test 9: rig 100 W into a dipole, wx sunny 24 C. Thanks for the QSO, 73 and good DX!
+PY3XY   TLM     GF49ma  T:24.1C V:13.7 I:0.44
+PY2SDR  W1ABC   GG56tv  W1ABC de PY2SDR tnx Al, 73 and good DX
+# SOS: beeps and raises the banner. Comment it out to test without it.
+PY3XY   SOS     GF49ma  SOS display test only, no emergency
+PY3XY   PY2SDR  GF49ma  PY2SDR de PY3XY gm Edson, test from the south

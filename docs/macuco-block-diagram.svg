@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 770" width="1380" height="770" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .mac   { fill:#eef5ec; stroke:#4a7a4a; stroke-width:1.2; }
+      .lib   { fill:#e8f0fb; stroke:#3a6ea5; stroke-width:1.2; }
+      .ext   { fill:#f2f2f2; stroke:#888;    stroke-width:1.2; }
+      .thr   { fill:none;    stroke:#999;    stroke-width:1.2; stroke-dasharray:6 4; }
+      .t     { font-weight:bold; }
+      .th    { font-weight:bold; fill:#666; }
+      .s     { font-size:11px; fill:#444; }
+      .i     { font-style:italic; fill:#555; }
+      .w     { stroke:#444; stroke-width:1.4; fill:none; marker-end:url(#arr); }
+      .wd    { stroke:#444; stroke-width:1.2; fill:none; stroke-dasharray:4 3; marker-start:url(#arr); marker-end:url(#arr); }
+    </style>
+  </defs>
+  <rect width="1380" height="770" fill="#ffffff"/>
+
+  <text x="20" y="30" font-size="20" class="t">Macuco EP4: block diagram</text>
+  <text x="20" y="50" class="s">The Qt6 operator application on libep4 (ep4v2). Four threads: GUI, decoder, spectrum, rig.</text>
+
+  <g transform="translate(0,40)">
+    <!-- Radio, receive side -->
+    <rect x="20" y="110" width="150" height="50" rx="4" class="ext"/>
+    <text x="95" y="131" text-anchor="middle" class="t">Radio</text>
+    <text x="95" y="149" text-anchor="middle">receive audio</text>
+
+    <!-- Audio input -->
+    <rect x="210" y="70" width="200" height="120" rx="4" class="mac"/>
+    <text x="220" y="90" class="t">Audio input</text>
+    <text x="220" y="110">sound card (DeviceSource)</text>
+    <text x="220" y="128">UDP 48 kHz s16 (UdpSource)</text>
+    <text x="220" y="146">stdin, tests (StdinSource)</text>
+    <text x="220" y="172" class="i">paused while transmitting</text>
+
+    <!-- Resampler -->
+    <rect x="210" y="220" width="200" height="60" rx="4" class="mac"/>
+    <text x="220" y="242" class="t">Resampler</text>
+    <text x="220" y="262">any rate → 8 kHz, low-pass FIR</text>
+
+    <!-- Decoder thread -->
+    <rect x="460" y="60" width="320" height="240" rx="6" class="thr"/>
+    <text x="472" y="80" class="th">Decoder thread · DecoderEngine</text>
+    <rect x="475" y="92" width="290" height="130" rx="4" class="lib"/>
+    <text x="485" y="112" class="t">rx::Receiver (libep4)</text>
+    <text x="485" y="132">detector, sync on ASM1 and ASM2</text>
+    <text x="485" y="150">4-GFSK soft demodulation</text>
+    <text x="485" y="168">deinterleave · Viterbi K=7 (list, PLVA)</text>
+    <text x="485" y="186">RS(160,128) · de-whiten · CRC-16</text>
+    <text x="485" y="204">bursts: ACK and SOUND (ping)</text>
+    <text x="475" y="246">ep4frame: 14-byte header</text>
+    <text x="475" y="264">GuiFrame, GuiBurst: text + measurements</text>
+    <text x="475" y="282">Level: busy channel</text>
+
+    <!-- Spectrum thread -->
+    <rect x="460" y="320" width="320" height="80" rx="6" class="thr"/>
+    <text x="472" y="340" class="th">Spectrum thread · SpectrumEngine</text>
+    <text x="475" y="362">FFT 1024 points, one line per 128 ms</text>
+    <text x="475" y="382">audio level about once a second</text>
+
+    <!-- GUI thread -->
+    <rect x="860" y="60" width="270" height="445" rx="6" class="thr"/>
+    <text x="872" y="80" class="th">GUI thread · MainWindow</text>
+    <rect x="875" y="92" width="240" height="70" rx="4" class="mac"/>
+    <text x="885" y="112" class="t">Routing and link logic</text>
+    <text x="885" y="132">onFrame, onBurst · ACKs, pings</text>
+    <text x="885" y="150">repeats, reply window, TX hold</text>
+
+    <rect x="875" y="175" width="240" height="125" rx="4" class="mac"/>
+    <text x="885" y="195" class="t">Views</text>
+    <text x="885" y="215">Monitor (FrameView)</text>
+    <text x="885" y="233">QSO tabs (QsoView)</text>
+    <text x="885" y="251">Trace (TraceView) + daily log</text>
+    <text x="885" y="269">waterfall · frequency display</text>
+    <text x="885" y="287">RX/TX · TX level · status bar</text>
+
+    <rect x="875" y="313" width="240" height="105" rx="4" class="mac"/>
+    <text x="885" y="333" class="t">Send requests</text>
+    <text x="885" y="353">compose: Send, Ping</text>
+    <text x="885" y="371">F2 CQ · F3 BEACON · F4 QST</text>
+    <text x="885" y="389">automatic ACKs</text>
+    <text x="885" y="407">double-click: CQ, BEACON</text>
+
+    <rect x="875" y="431" width="240" height="60" rx="4" class="mac"/>
+    <text x="885" y="451" class="t">Config window</text>
+    <text x="885" y="471">station, audio, rig, messages, PSK</text>
+
+    <!-- TX engine -->
+    <rect x="460" y="470" width="320" height="150" rx="6" class="mac"/>
+    <text x="472" y="490" class="t">TxEngine</text>
+    <text x="768" y="490" text-anchor="end" class="th" font-weight="normal">GUI thread</text>
+    <text x="472" y="510">ep4frame header + CRC-16</text>
+    <rect x="475" y="520" width="290" height="90" rx="4" class="lib"/>
+    <text x="485" y="540" class="t">tx::Transmitter (libep4)</text>
+    <text x="485" y="558">whiten · RS(160,128) · conv K=7 r½</text>
+    <text x="485" y="576">interleave · Gray 4-GFSK, 100 Bd</text>
+    <text x="485" y="594">ASM1 | payload | ASM2 · 1.92 s bursts</text>
+
+    <!-- Audio output -->
+    <rect x="210" y="490" width="200" height="90" rx="4" class="mac"/>
+    <text x="220" y="510" class="t">Audio output</text>
+    <text x="220" y="530">gain = TX level, 0 … −40 dB</text>
+    <text x="220" y="548">sound card (DeviceSink)</text>
+    <text x="220" y="566">--tx-file, tests (FileSink)</text>
+
+    <!-- Radio, transmit side -->
+    <rect x="20" y="510" width="150" height="50" rx="4" class="ext"/>
+    <text x="95" y="531" text-anchor="middle" class="t">Radio</text>
+    <text x="95" y="549" text-anchor="middle">transmit audio</text>
+
+    <!-- Rig thread -->
+    <rect x="1200" y="60" width="160" height="110" rx="6" class="thr"/>
+    <text x="1210" y="80" class="th">Rig thread · Rig</text>
+    <text x="1210" y="100">Hamlib 4.7.2</text>
+    <text x="1210" y="118">frequency poll 1 s</text>
+    <text x="1210" y="136">set frequency</text>
+    <text x="1210" y="154">PTT: CAT, RTS, DTR</text>
+
+    <rect x="1200" y="210" width="160" height="45" rx="4" class="ext"/>
+    <text x="1280" y="237" text-anchor="middle" class="t">Radio CAT / PTT</text>
+
+    <!-- PSK Reporter -->
+    <rect x="1200" y="300" width="160" height="95" rx="4" class="mac"/>
+    <text x="1210" y="320" class="t">PskReporter</text>
+    <text x="1210" y="340">IPFIX over UDP</text>
+    <text x="1210" y="358">decoded CQs</text>
+    <text x="1210" y="376">batch every 300 s</text>
+
+    <rect x="1200" y="425" width="160" height="55" rx="4" class="ext"/>
+    <text x="1280" y="447" text-anchor="middle" class="t">pskreporter.info</text>
+    <text x="1280" y="466" text-anchor="middle">UDP port 4739</text>
+
+    <!-- Settings -->
+    <rect x="1200" y="520" width="160" height="67" rx="4" class="ext"/>
+    <text x="1210" y="540" class="t">Settings file</text>
+    <text x="1210" y="558">~/.config/macuco/</text>
+    <text x="1210" y="576">macuco.conf</text>
+
+    <!-- Receive arrows -->
+    <path d="M170,135 H208" class="w"/>
+    <path d="M310,190 V218" class="w"/>
+    <path d="M410,250 H435 V180 H458" class="w"/>
+    <path d="M435,250 V360 H458" class="w"/>
+    <text x="430" y="304" text-anchor="end" class="s">8 kHz</text>
+    <path d="M780,127 H873" class="w"/>
+    <text x="788" y="106" class="s">frames, bursts,</text>
+    <text x="788" y="119" class="s">level</text>
+    <path d="M780,360 H820 V240 H873" class="w"/>
+    <text x="786" y="380" class="s">spectrum,</text>
+    <text x="786" y="393" class="s">audio level</text>
+
+    <!-- Transmit arrows -->
+    <path d="M875,400 H840 V545 H782" class="w"/>
+    <text x="790" y="565" class="s">messages,</text>
+    <text x="790" y="578" class="s">ACKs, pings</text>
+    <path d="M460,535 H412" class="w"/>
+    <text x="418" y="527" class="s">8 kHz</text>
+    <path d="M210,535 H172" class="w"/>
+
+    <!-- Rig, PSK Reporter, settings -->
+    <path d="M1130,105 H1198" class="w"/>
+    <text x="1138" y="98" class="s">freq, PTT</text>
+    <path d="M1200,140 H1132" class="w"/>
+    <text x="1138" y="156" class="s">frequency</text>
+    <path d="M1280,170 V208" class="w"/>
+    <path d="M1130,345 H1198" class="w"/>
+    <text x="1138" y="338" class="s">CQ spots</text>
+    <path d="M1280,395 V423" class="w"/>
+    <path d="M1132,470 H1165 V553 H1198" class="wd"/>
+
+    <!-- Legend -->
+    <rect x="20" y="660" width="28" height="16" rx="3" class="mac"/>
+    <text x="56" y="673">Macuco</text>
+    <rect x="140" y="660" width="28" height="16" rx="3" class="lib"/>
+    <text x="176" y="673">libep4 (ep4v2)</text>
+    <rect x="310" y="660" width="28" height="16" rx="3" class="ext"/>
+    <text x="346" y="673">outside Macuco</text>
+    <rect x="480" y="660" width="28" height="16" rx="3" class="thr"/>
+    <text x="516" y="673">thread</text>
+    <text x="1360" y="673" text-anchor="end" class="s">Macuco 1.30 · bbf9f38</text>
+  </g>
+</svg>

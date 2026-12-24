@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Macuco
+Comment=EP4 digital mode operator application
+Exec=macuco
+Icon=macuco
+Categories=HamRadio;AudioVideo;
+Terminal=false

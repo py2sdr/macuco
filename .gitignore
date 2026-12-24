@@ -1,0 +1,10 @@
+# Build output
+/build/
+
+# Editor / OS cruft
+*.autosave
+*.swp
+.DS_Store
+
+# Developer handover notes, kept locally only
+handover.md
