@@ -1,0 +1,236 @@
+<!-- Macuco help: Window tab of the About window (src/aboutdialog.cpp). Compiled in
+     as a Qt resource; Qt rich text (a subset of HTML 4). %VERSION% is replaced
+     with the program's version. -->
+<h2>Top</h2>
+<p>Over the waterfall, the rig's dial frequency. The mouse wheel over a digit
+changes that digit by one unit per notch and tunes the rig. A click (left or right
+button) opens a menu of the frequencies saved in Config (Frequencies tab), <b>Other…</b> to type
+one, and <b>Edit list…</b>. With the Dummy rig (no rig control, the default) the
+frequency is only shown and kept between runs.</p>
+<p>Over the tabs, two rows of buttons:</p>
+<ul>
+<li><code>CQ</code> (F2), <code>BEACON</code> (F3), <code>QST</code> (F4) and
+<code>Stop TX</code> (Esc).</li>
+<li>Config (gear), the dark/light theme, Help (F1, this window) and Exit. The theme
+does not follow the system's: the light theme stays light on a Windows in dark mode.</li>
+</ul>
+<p><code>BEACON</code> is on/off: while it is on, a beacon goes out now and then at
+the interval set in Config, each one once the channel is clear. Sending a message
+to a callsign, a CQ or a QST turns it off: you are at the station. <code>Stop
+TX</code> ends a transmission at once, drops an ACK Macuco was about to send and
+the wait for an ACK, and turns the beacon and a run of CQs off.</p>
+<p><code>CQ</code> is on/off too: it sends a run of CQs, the number set in Config
+(Messages, default 3), each one 15 s after the previous one ended, once the channel
+is clear. The button stays pressed while the run lasts. It stops after the last CQ,
+or earlier on a frame or burst addressed to you (an answer, a ping), on traffic
+between two other stations, on Stop TX or CQ again, on any send of yours
+(<code>BEACON</code> included) and when Config opens. A CQ already on the air is
+finished.</p>
+<p>At the left of the buttons, <code>RX</code> on green, on amber while an EP4
+frame or burst is on the air (the carrier detect), or <code>TX</code> on dark red
+while Macuco transmits, and under it the transmit level, <code>TX 0 dBFS</code>:
+the peak of the transmit audio (0 dBFS is full scale). The mouse wheel over the
+number changes it by 1 dB per notch, from 0 to -40 dBFS. It acts at once, during
+a transmission too, and is kept between runs. At the right of the buttons, the
+UTC date, and under it the UTC time.</p>
+
+<h2>Config</h2>
+<p>The gear opens it. OK saves and applies everything at once.</p>
+<ul>
+<li><b>General:</b> callsign and locator; audio input (a sound card, or UDP audio:
+48 kHz, 16-bit, mono, raw samples on the given port); audio output.</li>
+<li><b>Receive while transmitting</b> (General, off by default): the audio input keeps
+running while Macuco transmits, for a receiver separate from the transmitter (QO-100,
+for example). Your own frames heard back get an <code>ECHO:</code> line in the Trace (how much
+later they were heard, to about 0.5 s), and the wait for an ACK ends 5 s after your echo
+instead of after your transmission. Leave it off with a single transceiver.</li>
+<li><b>Reporting</b> (General, off by default): every CQ or beacon decoded is sent to pskreporter.info
+with your callsign and locator, at the dial frequency plus the signal's audio
+frequency. With the Dummy rig, set the display to the rig's dial.</li>
+<li><b>Rig</b> tab: the Dummy or one of Hamlib's models, with the port (a serial port from
+the list, COM ports on Windows, or host:port for Hamlib NET rigctl), speed and PTT: VOX (the rig keys itself on
+the audio), CAT, or the RTS or DTR line of the port. <code>Test</code> reads the
+rig's frequency with these settings. With PTT by CAT, RTS or DTR Macuco keys the
+rig before the audio and unkeys it after; if the rig cannot be keyed, nothing is
+sent.</li>
+<li><b>Transmit with</b> (Rig tab): Rig audio (the audio output and the rig's PTT), or
+Inhambu, the EP4 serial transmitter, with its port. Inhambu makes the tones at RF
+on the dial frequency + 1500 Hz and keys its own PTT; the rig still receives.
+The transmit level stays at 0 dBFS. <code>Test</code> reads the board's crystal
+and frequency.</li>
+<li><b>Messages:</b> the CQ text and the CQs per press (1–5, default 3), the beacon's power and antenna, and the beacon
+interval: Off, 5, 10 or 15 minutes (Off disables <code>BEACON</code>); the gap
+between the frames of a QST, 10–20 s; <b>Resend QSTs on request</b>; <b>Answer
+pings</b>.</li>
+<li><b>Frequencies:</b> dial frequencies with an optional name (e.g. 40 m) for
+the frequency display's menu (click it). It starts with one
+frequency per band, 80m to 70cm. <b>Add</b> puts in the
+dial frequency; double-click a cell to edit it.</li>
+</ul>
+
+<h2>Waterfall (left)</h2>
+<p>A spectrogram of 0–3 kHz, with the four EP4 tones (1350–1650 Hz) marked. Above
+it are the color palette and the floor and ceiling levels in dBFS; all three are
+kept between runs.</p>
+
+<h2>Monitor</h2>
+<p>Every decoded frame and burst (pings and ACKs), whoever it is addressed to, in a table:
+<code>Time · Type · From · To · Grid · Seq · Es/N0 · Message</code>. Under the table, a pane
+shows the selected frame's measurements, the same block as in the Trace.
+Rows you transmitted have red text and <code>TX</code> in the Es/N0 column.</p>
+<ul>
+<li>Click a row, or move with the arrow keys, to see its measurements. With no row
+or the newest row selected, the table and the pane follow each new frame of the
+current view; with an older row selected, the pane stays on it for 5 minutes after your
+last selection, then goes back to the newest frame and follows again; after a
+ping (a double-click on a BEACON row) it follows again as soon as the ping ends. Changing the
+view clears the pane until the next frame of that view arrives.</li>
+<li>Double-click a CQ, a frame addressed to you, or an SOS to answer: the QSO tab
+opens for that station with <code>To</code> filled in.</li>
+<li>Double-click a BEACON to ping its sender at once: the ping and the ACK show
+in the Monitor. Right-click any row from another station to ping its sender.
+A ping that cannot go out now (transmitting, waiting for an ACK, a beacon or
+CQ waiting for a clear channel) says why in amber at the bottom left.
+Your own frames heard back (on a second receiver) do nothing.</li>
+<li>The buttons <code>ALL · CQ · QST · BEACON · TLM</code> and your callsign choose
+what the table shows, one at a time. ALL (selected at start) shows every frame,
+SOS and TEST included; CQ to TLM show the frames sent to that destination; your
+callsign shows the frames sent by you or to you. SOS rows are red, and an SOS
+also shows in the status bar whatever the view. In the Type column, each type has
+a background of its own: <code>DATA</code> green (<code>BEACON</code> blue, <code>QST</code> coral,
+<code>TLM</code> magenta), <code>ACK</code> cyan, <code>PING</code> yellow,
+<code>REQ</code> amber, <code>QRY</code> purple.</li>
+<li>Drag the bar between the table and the pane to resize them.</li>
+<li>Frames that fail the CRC check are not shown (start Macuco with
+<code>--debug</code> to print them in the terminal).</li>
+</ul>
+
+<h2>QSO</h2>
+<p>One tab per station you are in contact with: a table of the messages sent and
+received (ID: the frame's number; Time: UTC; Message: the text; Es/N0: for
+theirs, as measured here; for yours, the report in the ACK, their Es/N0 of your
+frame, or the state until then, such as <code>waiting</code> or
+<code>no ACK</code>), over a pane with the selected message's details. A frame
+addressed to your callsign opens the sender's tab. Theirs are green; yours are
+gray until confirmed, blue once confirmed, amber when they need you
+(<code>no ACK</code>, <code>no answer</code>, <code>stopped</code>: Stop TX,
+Esc or Config during the transmission). A message you missed has an amber
+row, <code>⚠ message missed</code>; a double-click asks for it.</p>
+<p><b>Did you copy?</b> A double-click on one of your amber messages sends a QRY:
+the station answers by itself with an ACK (the row turns blue with its report)
+or a REQ (<code>missing, resending</code>: Macuco resends it). The right-click menu also has
+<b>Resend</b>. A click on a row shows how it was received, or for yours the
+bursts that answered it. Pings are in the Monitor and the Trace.</p>
+
+<h2>QST</h2>
+<p>A table of every QST, sent and received: the UTC time of its first frame, the
+sender, its ID (the sender's number for it, the same at every station), the
+frames received of the total (<code>2/?</code> while its last frame has not come),
+the bytes and the start of the text. Frames missed between two QSTs are a row of
+their own. A row with missing frames is amber once the QST has ended; yours are
+blue. Click a row to see that QST below: each missing frame has a line of its
+own (<code>⚠ segment 2 of 3 missing</code>, <code>⚠ end missing</code>), gray while
+the QST may still be coming, amber once it has ended. Every QST frame is
+written to <code>~/.local/share/macuco/qst/</code> and read back at start.</p>
+
+<h2>TLM</h2>
+<p>Telemetry frames (to TLM) from balloons and STEM experiments, one sub-tab per
+sending station, as in the QSO tab. Each has a table with the time received,
+the station type (fixed, portable, land vehicle, maritime, aircraft, balloon or
+spacecraft; <code>—</code> when the sender does not give one), position, altitude, two temperatures, battery, and azimuth, elevation and
+distance from your grid. Under it, a
+pane with every field of the selected frame: the station type, the sender's time, the time of the
+GPS fix and its age, satellites, position, heading, speed, climb, temperatures,
+battery, resets and
+the experiment's payload in hex. A frame without a GPS fix is amber. Azimuth and
+elevation are from the centre of your grid, at sea level, so up to about 5 km
+off. <code>—</code> is a value the sender did not have. The table follows new
+frames as the Monitor does. In the Monitor, a telemetry frame's Message is its
+bytes in hex.</p>
+
+<h2>Missing frames</h2>
+<p>A double-click on a missed message in a QSO tab, or a click on an amber marker
+in the QST tab, sends a REQ burst asking the sender for those frames (and any others missing just after them). The
+marker then shows when you asked; click again if nothing comes. The sender
+resends them: a message to you at once, with ACKs; a QST after 30 s, once for all
+the stations that asked, if <b>Resend QSTs on request</b> is on in its
+Config.</p>
+
+<h2>Trace</h2>
+<p>A text record of how each frame was decoded, stage by stage, also written to a
+daily log in <code>~/.local/share/macuco/traces/</code>. Each line is explained in
+the Trace tab of this window. Start Macuco with <code>--no-trace</code> to turn
+both off.</p>
+
+<h2>Sending</h2>
+<p>Under the QSO conversations is a row with <code>To</code>,
+the message's size and <code>Send</code>, and below it the
+message editor. Enter sends; Shift+Enter starts
+a new line. Drag the divider above the row to change the editor's height.</p>
+<ul>
+<li><code>To</code> is a station's callsign, or <code>SOS</code>. CQ, BEACON and
+QST have their own buttons.</li>
+<li>A frame holds 112 bytes (a plain letter takes one byte, an accented letter
+two, a new line one). A message to a callsign, or an SOS, is one frame: the row
+above the editor shows the bytes left, and typing stops at 112 bytes. A QST (F4)
+may take up to 32 frames (3,584 bytes).</li>
+<li>New lines show as line breaks in the QSO tab and as <code>↵</code> in the
+Monitor and the Trace.</li>
+<li>Transmit uses the transmitter set in Config: the audio output and PTT, or
+Inhambu. While sending, Macuco stops listening.</li>
+<li>A message to a callsign waits for that station's ACK (in the Monitor and the
+QSO tab, with how W1ABC received it). Without one, it is not sent again by
+itself: its row in the QSO tab turns amber; ask "did you copy?" or resend it. A
+QST goes frame by frame with the gap set in Config (10–20 s). Sending is disabled
+until the message is done.</li>
+<li>A frame to your callsign is always answered with an ACK; this transmits
+without any action from you.</li>
+<li>Macuco does not start a transmission while it receives an EP4 frame or burst
+(<code>RX</code> in amber), nor until 4.9 s after a message or ping between two
+other stations, so as not to cover its ACK. Only EP4 signals count: a carrier or
+another mode does not stop it.</li>
+<li>What you send waits until that has been clear for 2 s, then a random 0–5 s,
+so stations that waited for the same signal do not all start at once; on a channel
+already clear for 7 s it goes at once. Send's tooltip says why it waits; <code>Stop TX</code> (Esc) cancels it. ACKs go out
+at their fixed time.</li>
+</ul>
+
+<table border="1" cellspacing="0" cellpadding="4">
+<tr><th>Key</th><th>Sends</th><th>Text</th></tr>
+<tr><td>F2</td><td>CQ</td><td>on/off: a run of CQs, 15 s apart; the CQ text in Config; without it, <code>Anyone copy? Macuco %VERSION%</code>, <code>+ Inhambu 1.00 (RP2040)</code> when Inhambu transmits, and your beacon fields</td></tr>
+<tr><td>F3</td><td>BEACON</td><td>on/off; your power and antenna, from Config</td></tr>
+<tr><td>F4</td><td>QST</td><td>a window to write the bulletin, filled with the last one</td></tr>
+</table>
+<p>The CQ text and the CQs per press, the beacon power and antenna, and the gap
+between QST frames are set in Config, Messages tab.</p>
+
+<h2>Pings</h2>
+<p>A ping (double-click a BEACON, or right-click a row: Ping) asks that station
+for a signal report: a 1.92 s PING burst, which carries your locator as frames do. Its Macuco answers with an ACK 1.5 s later carrying
+the Es/N0 at which it received you; the ACK shows in the Monitor within 5 s.
+A ping needs a standard callsign and your locator set, and is not repeated
+automatically.</p>
+<p><b>Answer pings</b> (Config, Messages, on by default) answers a ping addressed
+to you with an ACK. It transmits without any action from you; untick it to stop
+that.</p>
+
+<h2>Audio level and status bar</h2>
+<p>Over the waterfall controls, the receive audio level, a bar and the number, updated
+every 256 ms. The bar goes from 0 to 90 dB over a gray scale; a
+white line marks the peak of the last 10 readings; red while that peak is over 85 dB, orange while
+it is under 15 dB. The level is the power of all the input in dB above one
+count of a 16-bit converter, so it is never negative. A full-scale sine reads 87 dB; clipping starts around 87–90 dB.
+The status bar is the two frames of equal width under the tabs: during a run of CQs,
+<code>CQ 2/3</code> (or <code>CQ 2/3 · next in 0:12</code>); while <code>BEACON</code> is on, the time to
+the next beacon (<code>Beacon in 9:54</code>); blank otherwise; and the name and version
+(click it to open this window); an SOS replaces it,
+in red, until you click it. A send that is refused, or another problem (no
+audio output, a rig error), is shown in amber in the left frame for 10 s, in
+place of the beacon time.</p>
+
+<h2>Font size</h2>
+<p><code>Ctrl +</code>, <code>Ctrl −</code> and <code>Ctrl 0</code> change the size of the QSO,
+QST, TLM, Trace and Monitor text (table and pane) and the compose fields. In this help window they change the
+size of its text.</p>
+<p>Macuco brings its own fonts (Noto Sans, DejaVu Sans Mono, Noto Mono), so it looks the same on every
+system; the desktop's font setting does not change it.</p>

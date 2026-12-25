@@ -1,0 +1,9 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/help">
+    <file>about.html</file>
+    <file>window.html</file>
+    <file alias="trace.md">../docs/trace.md</file>
+    <file alias="changes.md">../CHANGES.md</file>
+  </qresource>
+</RCC>
